@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/search-modal.css">
   <link rel="stylesheet" href="assets/css/page-counter.css">
-  <link rel="stylesheet" href="assets/css/page-list-modal.css">
-  <link rel="stylesheet" href="assets/css/search-bar.css">
+<link rel="stylesheet" href="assets/css/search-bar.css">
 
   <style>
     body {
@@ -46,6 +45,8 @@
       opacity: 0.7;
     }
   </style>
+<link rel="stylesheet" href="assets/css/default.css">
+<meta name="generator" content="simple-item-master-three">
 </head>
 
 <body>
@@ -54,7 +55,7 @@
 
     <main class="start-screen">
       <div>
-        <h1>{{site_name}}</h1>
+        <h1>Default</h1>
 
         <button
           class="start-button"
@@ -65,11 +66,13 @@
     </main>
 
     <footer class="site-footer">
-      <p>&copy; {{year}} {{site_name}}</p>
+      <p>&copy; 2026 Default</p>
       <p>
         このWebサイトの内容はすべてフィクションであり、
         実在の人物・団体とは一切関係がありません。
       </p>
+    
+      <p class="yacho-powered-by" style="margin-top:8px;font-size:11px;opacity:.55;">Powered by <a href="https://sim3.net/yacho/" target="_blank" rel="noopener">YACHO(SIM3)</a></p>
     </footer>
 
   </div>
@@ -82,11 +85,11 @@
   </div>
 
   <script>
-    window.YACHO_BASE = "{{base_path}}";
+    window.YACHO_BASE = "";
     window.YACHO_PROVIDER_MODE = "json";
   </script>
 
-  <script type="module" src="{{base_path}}assets/js/core/index.js"></script>
+  <script type="module" src="assets/js/core/index.js"></script>
 
 </body>
 </html>

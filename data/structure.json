@@ -1,0 +1,68 @@
+{
+  "pages": [
+    {
+      "id": "node-index",
+      "title": "トップページ（仮）",
+      "slug": "index",
+      "path": "/index.html",
+      "kind": "trailhead",
+      "status": "draft",
+      "page_no": 1,
+      "locked": false,
+      "template": "original",
+      "theme": "",
+      "memo": "",
+      "scripts": [],
+      "links": [],
+      "conditions": []
+    },
+    {
+      "id": "node-2",
+      "title": "STORY",
+      "slug": "",
+      "path": "story.html",
+      "kind": "page",
+      "status": "draft",
+      "page_no": 2,
+      "locked": false,
+      "template": "",
+      "theme": "default",
+      "memo": "",
+      "scripts": [],
+      "links": [],
+      "conditions": []
+    },
+    {
+      "id": "node-3",
+      "title": "game",
+      "slug": "",
+      "path": "game.html",
+      "kind": "page",
+      "status": "draft",
+      "page_no": 3,
+      "locked": false,
+      "template": "",
+      "theme": "default",
+      "memo": "",
+      "scripts": [],
+      "links": [],
+      "conditions": []
+    },
+    {
+      "id": "node-4",
+      "title": "clear",
+      "slug": "",
+      "path": "clear.thml",
+      "kind": "page",
+      "status": "draft",
+      "page_no": 4,
+      "locked": false,
+      "template": "",
+      "theme": "",
+      "memo": "",
+      "scripts": [],
+      "links": [],
+      "conditions": []
+    }
+  ]
+}
