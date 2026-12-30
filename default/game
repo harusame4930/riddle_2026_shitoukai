@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>謎解きゲーム</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      text-align: center;
+      background: white;
+    }
+
+    /* 階数切り替え */
+    .floor-buttons {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    /* メイン画像 */
+    .main-image {
+      margin-top: 80px;
+    }
+
+    .main-image img {
+      width: 80%;
+      max-width: 800px;
+      cursor: pointer;
+    }
+
+    /* 左右の切り替え */
+    .navigation {
+      margin: 20px;
+    }
+
+    /* 謎解き画面 */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 10;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .overlay img {
+      max-width: 90%;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+
+    .answer-area {
+      margin-top: 25px;
+      color: white;
+    }
+
+    .answer-area input {
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .answer-area button {
+      padding: 10px 20px;
+    }
+
+    #message {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 階数切り替え -->
+  <div class="floor-buttons">
+    <button onclick="changeFloor(1)">1F</button>
+    <button onclick="changeFloor(2)">2F</button>
+  </div>
+
+  <!-- メイン画像 -->
+  <div class="main-image">
+  <img id="mainImage" src="/media/img/room1.png"
+     onclick="openPuzzle()">
+  </div>
+
+  <!-- 左右の切り替え -->
+  <div class="navigation" id="navigation">
+    <button onclick="moveImage(-1)">◀</button>
+    <span id="imageNumber">1 / 4</span>
+    <button onclick="moveImage(1)">▶</button>
+  </div>
+
+  <!-- 謎解き画面 -->
+  <div class="overlay" id="overlay">
+
+    <img id="puzzleImage" src="">
+
+    <div class="answer-area">
+      <input type="text" id="answerInput"
+             placeholder="答えを入力">
+
+      <button onclick="checkAnswer()">回答</button>
+
+      <p id="message"></p>
+    </div>
+
+  </div>
+
+  <script>
+
+    // 画像と答えの設定
+const floors = {
+  1: [
+    {
+      image: "/media/img/room1.png",
+      puzzle: "/media/img/room1.png",
+      answer: "あか"
+    },
+    {
+      image: "/media/img/room2.png",
+      puzzle: "/media/img/puzzle2.png",
+      answer: "あお"
+    },
+    {
+      image: "/media/img/room3.png",
+      puzzle: "/media/img/puzzle3.png",
+      answer: "きいろ"
+    },
+    {
+      image: "/media/img/room4.png",
+      puzzle: "/media/img/puzzle4.png",
+      answer: "みどり"
+    }
+  ],
+
+  2: [
+    {
+      image: "/media/img/room5.png",
+      puzzle: "/media/img/puzzle5.png",
+      answer: "ひみつ"
+    }
+  ]
+};
+    let currentFloor = 1;
+    let currentIndex = 0;
+
+    // 画面の更新
+    function updateScreen() {
+      const data = floors[currentFloor][currentIndex];
+
+      document.getElementById("mainImage").src = data.image;
+
+      document.getElementById("imageNumber").textContent =
+        (currentIndex + 1) + " / " + floors[currentFloor].length;
+
+      document.getElementById("navigation").style.display =
+        floors[currentFloor].length > 1 ? "block" : "none";
+    }
+
+    // 階数の変更
+    function changeFloor(floor) {
+      currentFloor = floor;
+      currentIndex = 0;
+      closePuzzle();
+      updateScreen();
+    }
+
+    // 画像の左右移動
+    function moveImage(direction) {
+      const total = floors[currentFloor].length;
+
+      currentIndex = (currentIndex + direction + total) % total;
+
+      updateScreen();
+    }
+
+    // 謎解き画像を表示
+    function openPuzzle() {
+      const data = floors[currentFloor][currentIndex];
+
+      document.getElementById("puzzleImage").src = data.puzzle;
+      document.getElementById("answerInput").value = "";
+      document.getElementById("message").textContent = "";
+
+      document.getElementById("overlay").style.display = "flex";
+    }
+
+    // 謎解き画面を閉じる
+    function closePuzzle() {
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    // 答え合わせ
+    function checkAnswer() {
+      const data = floors[currentFloor][currentIndex];
+
+      const answer = document.getElementById("answerInput")
+        .value.trim();
+
+      if (answer === data.answer) {
+        alert("正解！");
+        closePuzzle();
+
+        // 次の画像へ
+        if (currentIndex < floors[currentFloor].length - 1) {
+          currentIndex++;
+        }
+
+        updateScreen();
+
+      } else {
+        document.getElementById("message").textContent =
+          "不正解です。もう一度考えてみましょう。";
+      }
+    }
+
+    // 初期画面
+    updateScreen();
+
+  </script>
+
+</body>
+</html>

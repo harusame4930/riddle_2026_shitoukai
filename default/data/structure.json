@@ -1,0 +1,140 @@
+{
+    "pages": [
+        {
+            "id": "node-index",
+            "title": "トップページ（仮）",
+            "slug": "index",
+            "path": "/index.html",
+            "kind": "trailhead",
+            "status": "draft",
+            "page_no": 1,
+            "locked": false,
+            "template": "original",
+            "theme": "",
+            "search": {
+                "k1": [],
+                "k2": []
+            },
+            "memo": "",
+            "scripts": [],
+            "links": [],
+            "conditions": []
+        },
+        {
+            "id": "node-2",
+            "title": "STORY",
+            "slug": "",
+            "path": "story.html",
+            "kind": "page",
+            "status": "draft",
+            "page_no": 2,
+            "locked": false,
+            "template": "",
+            "theme": "default",
+            "search": {
+                "k1": [],
+                "k2": []
+            },
+            "memo": "",
+            "scripts": [],
+            "links": [],
+            "conditions": []
+        },
+        {
+            "id": "node-3",
+            "title": "game",
+            "slug": "",
+            "path": "game.html",
+            "kind": "page",
+            "status": "draft",
+            "page_no": 3,
+            "locked": false,
+            "template": "",
+            "theme": "default",
+            "search": {
+                "k1": [],
+                "k2": []
+            },
+            "memo": "",
+            "scripts": [
+                "core/basePath.js",
+                "core/contentLoader.js",
+                "core/dataProvider.js",
+                "core/fetcher.js",
+                "core/index.js",
+                "core/logger.js",
+                "core/requestId.js",
+                "core/searchNormalizer.js",
+                "core/ui/pageListModal.js",
+                "core/ui/pageListRenderer.js",
+                "core/ui/searchModal.js",
+                "core/visitTracker.js"
+            ],
+            "links": [],
+            "conditions": []
+        },
+        {
+            "id": "node-4",
+            "title": "",
+            "slug": "",
+            "path": "clear.thml",
+            "kind": "page",
+            "status": "draft",
+            "page_no": 4,
+            "locked": false,
+            "template": "",
+            "theme": "",
+            "search": {
+                "k1": [],
+                "k2": []
+            },
+            "memo": "",
+            "scripts": [],
+            "links": [],
+            "conditions": []
+        }
+    ],
+    "nodes": [
+        {
+            "id": "node-index",
+            "kind": "page",
+            "ref": "p:node-index",
+            "title": "トップページ（仮）",
+            "memo": "",
+            "nodeType": "trailhead",
+            "slug": "index",
+            "path": "/index.html"
+        },
+        {
+            "id": "node-2",
+            "kind": "page",
+            "ref": "p:node-2",
+            "title": "STORY",
+            "memo": "",
+            "nodeType": "page",
+            "slug": "",
+            "path": ""
+        },
+        {
+            "id": "node-3",
+            "kind": "page",
+            "ref": "p:node-3",
+            "title": "game",
+            "memo": "",
+            "nodeType": "page",
+            "slug": "",
+            "path": ""
+        },
+        {
+            "id": "node-4",
+            "kind": "page",
+            "ref": "p:node-4",
+            "title": "",
+            "memo": "",
+            "nodeType": "page",
+            "slug": "",
+            "path": "clear.thml"
+        }
+    ],
+    "edges": []
+}

@@ -1,0 +1,92 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Top</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/search-modal.css">
+  <link rel="stylesheet" href="assets/css/page-counter.css">
+  <link rel="stylesheet" href="assets/css/page-list-modal.css">
+  <link rel="stylesheet" href="assets/css/search-bar.css">
+
+  <style>
+    body {
+      margin: 0;
+      background-color: white;
+      color: black;
+      font-family: sans-serif;
+    }
+
+    .start-screen {
+      min-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .start-screen h1 {
+      font-size: 40px;
+      margin-bottom: 40px;
+    }
+
+    .start-button {
+      padding: 12px 40px;
+      font-size: 18px;
+      background-color: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .start-button:hover {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="site-container">
+
+    <main class="start-screen">
+      <div>
+        <h1>{{site_name}}</h1>
+
+        <button
+          class="start-button"
+          onclick="location.href='story.html'">
+          START
+        </button>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; {{year}} {{site_name}}</p>
+      <p>
+        このWebサイトの内容はすべてフィクションであり、
+        実在の人物・団体とは一切関係がありません。
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- page counter -->
+  <div id="page-counter" class="page-counter">
+    <span id="page-current"></span>
+    <span class="sep"> / </span>
+    <span id="page-total"></span>
+  </div>
+
+  <script>
+    window.YACHO_BASE = "{{base_path}}";
+    window.YACHO_PROVIDER_MODE = "json";
+  </script>
+
+  <script type="module" src="{{base_path}}assets/js/core/index.js"></script>
+
+</body>
+</html>
